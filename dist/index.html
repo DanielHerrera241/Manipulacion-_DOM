@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>DOM Lab - Práctica Completa</title>
+    <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+    <main class="card">
+        <h1 id="titulo">Panel de Noticias</h1>
+
+        <!-- Botones de la Parte A -->
+        <section class="controls">
+            <button id="btnCambiarTitulo">Cambiar título</button>
+            <button id="btnToggleDestacado">Alternar destacado</button>
+            <button id="btnCambiarImagen">Cambiar imagen</button>
+        </section>
+
+        <!-- Artículo de la Parte A -->
+        <article id="nota" class="nota" data-id="A-1001">
+            <h2 class="nota__heading">Nueva actualización del sitio</h2>
+            <p class="nota__texto">Esta nota debe poder actualizarse con JavaScript.</p>
+            <img id="imgNota" alt="Imagen de nota" width="320" 
+                 src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=640&q=80"/>
+            <p class="muted">ID interno: <span id="idInterno"></span></p>
+        </article>
+    </main>
+
+    <!-- Sección de la Parte B y C (Administrador) -->
+    <section class="card" style="margin-top:16px;">
+        <h2>Administrador de noticias</h2>
+        <p class="muted">Las noticias se guardan automáticamente en el LocalStorage.</p>
+
+        <form id="formAdd" class="controls" autocomplete="off">
+            <input id="inpTitulo" placeholder="Título de la noticia" required/>
+            <input id="inpTag" placeholder="Etiqueta (ej. UTSJR)" required/>
+            <button type="submit" style="background: #4f46e5; color: white; border: none;">Agregar Noticia</button>
+        </form>
+
+        <ul id="lista" class="lista">
+            <!-- Los items se cargarán aquí -->
+        </ul>
+    </section>
+
+    <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>NewsDash | Panel Profesional</title>
+    <!-- Fuente moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1 id="titulo">Panel de <span>Noticias</span></h1>
+            <p class="subtitle">Gestión dinámica de contenidos</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- SECCIÓN A: Previsualización y Controles -->
+            <section class="card glass">
+                <div class="card-header">
+                    <h3>Control de Previsualización</h3>
+                </div>
+                
+                <div class="controls-group">
+                    <button id="btnCambiarTitulo" class="btn-action">📝 Cambiar título</button>
+                    <button id="btnToggleDestacado" class="btn-action">⭐ Alternar destacado</button>
+                    <button id="btnCambiarImagen" class="btn-action">🖼️ Cambiar imagen</button>
+                </div>
+
+                <article id="nota" class="nota-preview" data-id="A-1001">
+                    <div class="img-wrapper">
+                        <img id="imgNota" alt="Imagen de nota" 
+                             src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=640&q=80"/>
+                    </div>
+                    <div class="nota-body">
+                        <h2 class="nota__heading">Nueva actualización del sitio</h2>
+                        <p class="nota__texto">Esta nota debe poder actualizarse con JavaScript.</p>
+                        <div class="nota-footer">
+                            <span class="id-badge">ID: <span id="idInterno"></span></span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- SECCIÓN B y C: Administrador -->
+            <section class="card glass">
+                <div class="card-header">
+                    <h3>Administrador de Noticias</h3>
+                    <span class="status-dot" title="Sincronizado con LocalStorage"></span>
+                </div>
+
+                <form id="formAdd" class="admin-form" autocomplete="off">
+                    <div class="input-box">
+                        <input id="inpTitulo" type="text" required placeholder="Título de la noticia">
+                    </div>
+                    <div class="input-box">
+                        <input id="inpTag" type="text" required placeholder="Etiqueta (ej. UTSJR)">
+                    </div>
+                    <button type="submit" class="btn-submit">Publicar Noticia</button>
+                </form>
+
+                <div class="list-wrapper">
+                    <ul id="lista" class="lista-noticias">
+                        <!-- Items dinámicos -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
